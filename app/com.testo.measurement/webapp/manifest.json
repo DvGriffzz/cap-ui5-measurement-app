@@ -1,0 +1,149 @@
+{
+	"_version": "1.12.0",
+
+	"sap.app": {
+		"id": "com.testo.measurement",
+		"type": "application",
+		"i18n": "i18n/i18n.properties",
+		"title": "{{appTitle}}",
+		"description": "{{appDescription}}",
+		"applicationVersion": {
+			"version": "${version}"
+		},
+		"sourceTemplate": {
+			"id": "generator-ui5-app",
+			"version": "1.1.0"
+		},
+		"dataSources": {
+			"measurementService": {
+				"uri": "/odata/v4/measurement/",
+				"type": "OData",
+				"settings": {
+					"odataVersion": "4.0"
+				}
+			}
+		}
+	},
+
+	"sap.ui": {
+		"technology": "UI5",
+		"icons": {},
+		"deviceTypes": {
+			"desktop": true,
+			"tablet": true,
+			"phone": true
+		}
+	},
+
+	"sap.ui5": {
+		"rootView": {
+			"viewName": "com.testo.measurement.view.App",
+			"type": "XML",
+			"id": "app"
+		},
+
+		"dependencies": {
+			"minUI5Version": "1.145.0",
+			"libs": {
+				"sap.ui.core": {},
+				"sap.m": {},
+				"sap.tnt": {},
+				"sap.f": {},
+				"sap.ui.layout": {}
+			}
+		},
+
+		"handleValidation": true,
+
+		"contentDensities": {
+			"compact": true,
+			"cozy": true
+		},
+
+		"models": {
+			"i18n": {
+				"type": "sap.ui.model.resource.ResourceModel",
+				"settings": {
+					"bundleName": "com.testo.measurement.i18n.i18n",
+					"supportedLocales": ["en"],
+					"fallbackLocale": "en",
+					"async": true
+				}
+			},
+			"": {
+				"type": "sap.ui.model.odata.v4.ODataModel",
+				"dataSource": "measurementService",
+				"preload": true,
+				"settings": {
+					"synchronizationMode": "None",
+					"operationMode": "Server",
+					"autoExpandSelect": true,
+					"earlyRequests": false
+				}
+			}
+		},
+
+		"routing": {
+			"config": {
+				"routerClass": "sap.m.routing.Router",
+				"viewType": "XML",
+				"viewPath": "com.testo.measurement.view",
+				"controlId": "appNavContainer",
+				"controlAggregation": "pages"
+			},
+			"routes": [
+				{
+					"pattern": "",
+					"name": "login",
+					"target": "login"
+				},
+				{
+					"pattern": "dashboard",
+					"name": "dashboard",
+					"target": ["shell", "dashboard"]
+				},
+				{
+					"pattern": "devices",
+					"name": "devices",
+					"target": ["shell", "devices"]
+				},
+				{
+					"pattern": "measurements",
+					"name": "measurements",
+					"target": ["shell", "measurements"]
+				}
+			],
+			"targets": {
+				"login": {
+					"viewId": "login",
+					"viewName": "Login"
+				},
+				"shell": {
+					"viewId": "shell",
+					"viewName": "Shell"
+				},
+				"dashboard": {
+					"viewId": "dashboard",
+					"viewName": "Dashboard",
+					"controlId": "pageContainer",
+					"controlAggregation": "pages",
+					"parent": "shell"
+				},
+				"devices": {
+					"viewId": "devices",
+					"viewName": "Devices",
+					"controlId": "pageContainer",
+					"controlAggregation": "pages",
+					"parent": "shell"
+				},
+				"measurements": {
+					"viewId": "measurements",
+					"viewName": "Measurements",
+					"controlId": "pageContainer",
+					"controlAggregation": "pages",
+					"parent": "shell"
+				}
+			}
+		}
+	}
+}

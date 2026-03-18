@@ -1,0 +1,66 @@
+<mvc:View
+	controllerName="com.testo.measurement.controller.Dashboard"
+	displayBlock="true"
+	xmlns="sap.m"
+	xmlns:mvc="sap.ui.core.mvc">
+
+	<ScrollContainer
+		id="dashboardPage"
+        height="100%"
+        width="100%"
+        vertical="true">
+		<content>
+		    <FlexBox wrap="Wrap" justifyContent="Start" class="sapUiSmallMargin">
+                <GenericTile
+                    class="sapUiSmallMarginEnd sapUiSmallMarginBottom"
+                    header="Devices"
+                    subheader="Total"
+                    press="onTilePress">
+                    <tileContent>
+                        <TileContent>
+                            <content>
+                                <NumericContent
+                                    value="{dashboard>/deviceCount}"
+                                    scale=""
+                                    valueColor="Good"/>
+                            </content>
+                        </TileContent>
+                    </tileContent>
+                </GenericTile>
+                <GenericTile
+                    class="sapUiSmallMarginEnd sapUiSmallMarginBottom"
+                    header="Measurements"
+                    subheader="Total"
+                    press="onTilePress">
+                    <tileContent>
+                        <TileContent>
+                            <content>
+                                <NumericContent
+                                    value="{dashboard>/measurementCount}"
+                                    scale=""
+                                    valueColor="Good"/>
+                            </content>
+                        </TileContent>
+                    </tileContent>
+                </GenericTile>
+                <GenericTile
+                    class="sapUiSmallMarginEnd sapUiSmallMarginBottom"
+                    header="Latest Measurement"
+                    subheader="{dashboard>/latestTimestamp}"
+                    press="onTilePress">
+                    <tileContent>
+                        <TileContent>
+                            <content>
+                                <NumericContent
+                                    value="{dashboard>/latestValue}"
+                                    scale=""
+                                    valueColor="Good"/>
+                            </content>
+                        </TileContent>
+                    </tileContent>
+                </GenericTile>
+            </FlexBox>
+		</content>
+	</ScrollContainer>
+
+</mvc:View>

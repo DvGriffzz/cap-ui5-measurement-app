@@ -1,0 +1,21 @@
+{
+    "requires": {
+        "auth": {
+            "kind": "basic",
+            "users": {
+                "alice": {
+                    "password": "admin123",
+                    "roles": ["admin"]
+                },
+                "bob": {
+                    "password": "worker123",
+                    "roles": ["worker"]
+                },
+                "carol": {
+                    "password": "viewer123",
+                    "roles": ["viewer"]
+                }
+            }
+        }
+    }
+}

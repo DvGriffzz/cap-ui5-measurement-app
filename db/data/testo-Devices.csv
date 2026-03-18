@@ -1,0 +1,4 @@
+ID,name,type
+"d1a1b2c3-0001-0000-0000-000000000001","Temperature Sensor A","temperature"
+"d1a1b2c3-0002-0000-0000-000000000002","Humidity Sensor B","humidity"
+"d1a1b2c3-0003-0000-0000-000000000003","Pressure Sensor C","pressure"

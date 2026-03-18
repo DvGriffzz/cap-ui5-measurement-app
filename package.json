@@ -1,0 +1,28 @@
+{
+  "name": "measurement-app",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "@sap/cds": "^9.7.1"
+  },
+  "scripts": {
+    "start": "cds run",
+    "watch": "cds watch"
+  },
+  "cds": {
+    "requires": {
+      "db": {
+        "kind": "sqlite",
+        "model": [
+          "db"
+        ],
+        "credentials": {
+          "url": "measurement.db"
+        }
+      }
+    }
+  },
+  "devDependencies": {
+    "@cap-js/sqlite": "^2.1.3"
+  }
+}

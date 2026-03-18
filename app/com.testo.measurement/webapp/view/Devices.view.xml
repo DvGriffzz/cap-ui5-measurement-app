@@ -1,0 +1,76 @@
+<mvc:View
+	controllerName="com.testo.measurement.controller.Devices"
+	displayBlock="true"
+	xmlns="sap.m"
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns:form="sap.ui.layout.form">
+
+	<ScrollContainer
+		id="devicesPage"
+        height="100%"
+        width="100%"
+        vertical="true">
+		<content>
+			<Table
+				id="devicesTable"
+				mode="SingleSelectLeft"
+				selectionChange="onSelectionChange"
+				items="{path: '/Devices'}">
+				<headerToolbar>
+					<Toolbar>
+						<Title text="Devices"/>
+						<ToolbarSpacer/>
+						<SearchField
+							id="deviceSearch"
+							placeholder="Search by name..."
+							search="onDeviceSearch"
+							width="30%"/>
+						<Button 
+							visible="{currentUser>/isAdmin}"
+							text="Add Device"
+							type="Emphasized"
+							press="onOpenCreateDialog"/>
+						<Button
+							text="Delete Device"
+							type="Reject"
+							visible="{devices>/deleteVisible}"
+							press="onDeleteDevice"/>
+					</Toolbar>
+				</headerToolbar>
+				<columns>
+					<Column><Text text="Name"/></Column>
+					<Column><Text text="Type"/></Column>
+					<Column><Text text="ID"/></Column>
+				</columns>
+				<items>
+					<ColumnListItem>
+						<cells>
+							<Text text="{name}"/>
+							<Text text="{type}"/>
+							<Text text="{ID}"/>
+						</cells>
+					</ColumnListItem>
+				</items>
+			</Table>
+		</content>
+	</ScrollContainer>
+
+	<Dialog 
+		id="createDeviceDialog"
+		title="Create Device">
+		<content>
+			<form:SimpleForm>
+				<Label text="Name"/>
+				<Input id="deviceName" placeholder="Enter device name"/>
+				<Label text="Type"/>
+				<Input id="deviceType" placeholder="Enter device type"/>
+			</form:SimpleForm>
+		</content>
+		<beginButton>
+			<Button text="Create" type="Emphasized" press="onCreateDevice"/>
+		</beginButton>
+		<endButton>
+			<Button text="Cancel" press="onCloseCreateDialog"/>
+		</endButton>
+	</Dialog>
+</mvc:View>

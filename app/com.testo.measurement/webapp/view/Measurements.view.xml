@@ -1,0 +1,81 @@
+<mvc:View
+	controllerName="com.testo.measurement.controller.Measurements"
+	displayBlock="true"
+	xmlns="sap.m"
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns:form="sap.ui.layout.form">
+
+	<ScrollContainer
+		id="measurementsPage"
+        height="100%"
+        width="100%"
+        vertical="true">
+		<content>
+			<Table
+				id="measurementsTable"
+				mode="SingleSelectLeft"
+				selectionChange="onSelectionChange"
+				items="{path: '/Measurements'}">
+				<headerToolbar>
+					<Toolbar>
+						<Title text="Measurements"/>
+						<Button 
+							visible="{currentUser>/canEditMeasurements}"
+							text="Add Measurement"
+							type="Emphasized"
+							press="onOpenAddDialog"/>
+						<Button
+							text="Delete Measurement"
+							type="Reject"
+							visible="{measurements>/deleteVisible}"
+							press="onDeleteMeasurement"/>
+					</Toolbar>
+				</headerToolbar>
+				<columns>
+					<Column><Text text="Value"/></Column>
+					<Column><Text text="Timestamp"/></Column>
+					<Column><Text text="Device"/></Column>
+					<Column><Text text="ID"/></Column>
+				</columns>
+				<items>
+					<ColumnListItem>
+						<cells>
+							<Text text="{value}"/>
+							<Text text="{timestamp}"/>
+							<Text text="{device/name}"/>
+							<Text text="{ID}"/>
+						</cells>
+					</ColumnListItem>
+				</items>
+			</Table>
+		</content>
+	</ScrollContainer>
+
+	<Dialog 
+		id="addMeasurementDialog"
+		title="Add Measurement">
+		<content>
+			<form:SimpleForm>
+				<Label text="Value"/>
+				<Input id="measurementValue" type="Number" placeholder="Enter value"/>
+				<Label text="Timestamp"/>
+				<DateTimePicker id="measurementTimestamp" valueFormat="yyyy-MM-ddTHH:mm:ssZ" displayFormat="dd/MM/yyyy HH:mm"/>
+				<Label text="Device" />
+				<Select id="deviceSelect">
+    				<items>
+        				<core:ListItem
+            				key="{ID}"
+            				text="{name}"
+            				xmlns:core="sap.ui.core"/>
+    				</items>
+				</Select>
+			</form:SimpleForm>
+		</content>
+		<beginButton>
+			<Button text="Add" type="Emphasized" press="onAddMeasurement"/>
+		</beginButton>
+		<endButton>
+			<Button text="Cancel" press="onCloseAddDialog"/>
+		</endButton>
+	</Dialog>
+</mvc:View>
